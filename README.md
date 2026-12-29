@@ -47,3 +47,8 @@ The code stays simple on purpose — here's what to set up before going live: Th
 **SMS Template Marketplace Typescript A: SMS (required for real sending)**
 - **SMS Template Marketplace Typescript A:** Many carriers/regions require a **pre-approved template and signature** before delivery. Register once with `POST /v1/sms/template/create` and `POST /v1/sms/signature/create`, then reference the template id when sending.
 - **SMS Template Marketplace Typescript A:** Sandbox/test numbers may work without it; production traffic will not.
+
+## Common questions
+
+**Why is there no client library in the dependencies?**  
+One is not needed: `sms.events` is a single HTTPS call inside `src/infrai_sms.ts`, and `npx tsx` is the only tooling involved. For a marketplace sms example that is the entire dependency story.
